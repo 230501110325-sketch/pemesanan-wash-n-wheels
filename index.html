@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wash N’ Wheels – Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7fa;--surf:#fff;--ink:#0b2540;--mut:#5b6f82;--line:#d8e3ea;--acc:#0f8fb0;--hi:#ffc93c;--hiink:#0b2540;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071a2e;--surf:#0d2b48;--ink:#eef6fb;--mut:#93aabd;--line:#1c4468;--acc:#21c4e8}}
+:root[data-theme="dark"]{--bg:#071a2e;--surf:#0d2b48;--ink:#eef6fb;--mut:#93aabd;--line:#1c4468;--acc:#21c4e8}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 'DM Sans',system-ui,sans-serif;display:flex;justify-content:center}
+.app{width:100%;max-width:440px;min-height:100vh;padding:20px 16px 96px}
+h1,h2,h3{font-family:'Bricolage Grotesque','DM Sans',sans-serif;margin:0;line-height:1.1}
+.brand{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.brand b{font:800 20px 'Bricolage Grotesque',sans-serif}
+.pill{background:var(--hi);color:var(--hiink);border-radius:99px;padding:3px 10px;font-weight:700;font-size:12px}
+.hero{background:#0b2540;color:#fff;border-radius:22px;padding:22px 20px;margin-bottom:22px;position:relative;overflow:hidden}
+.hero h1{font-size:40px;font-weight:800;letter-spacing:-1px}
+.hero h1 em{font-style:normal;color:var(--hi)}
+.hero p{margin:10px 0 0;color:#b9d3e6;max-width:26ch}
+.hero:after{content:"";position:absolute;right:-50px;bottom:-60px;width:170px;height:170px;border:14px solid #21c4e8;border-radius:50%;opacity:.35}
+.sec{font-size:20px;margin:22px 0 10px}
+.card{background:var(--surf);border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;cursor:pointer;transition:border-color .15s,transform .15s}
+.card:active{transform:scale(.99)}
+.card.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.price{font:800 18px 'Bricolage Grotesque',sans-serif;white-space:nowrap}
+.card h3{font-size:18px}
+.card ul{margin:6px 0 0;padding-left:18px;color:var(--mut);font-size:14px}
+.tag{font-size:12px;color:var(--mut)}
+.opt{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:6px 12px;font:500 13px 'DM Sans',sans-serif;cursor:pointer}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip:focus-visible,.btn:focus-visible,.tab:focus-visible,.card:focus-visible,input:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.btn{width:100%;border:0;border-radius:14px;background:var(--hi);color:var(--hiink);font:700 16px 'DM Sans',sans-serif;padding:14px;cursor:pointer}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.alt{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+input{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surf);color:var(--ink);font:500 16px 'DM Sans',sans-serif}
+label{font-size:13px;color:var(--mut);display:block;margin:12px 0 4px}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:440px;background:var(--surf);border-top:1.5px solid var(--line);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+.tab{flex:1;background:none;border:0;color:var(--mut);font:600 12px 'DM Sans',sans-serif;padding:8px 0;cursor:pointer;border-radius:10px}
+.tab svg{display:block;margin:0 auto 2px}
+.tab.on{color:var(--acc)}
+.sum{background:var(--surf);border:1.5px dashed var(--line);border-radius:16px;padding:14px;margin:14px 0}
+.sum .row{margin:4px 0}
+.sum .tot{border-top:1.5px solid var(--line);padding-top:8px;margin-top:8px;font-weight:700}
+.stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.stamp{aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-weight:800;color:var(--mut)}
+.stamp.f{background:var(--hi);border:2px solid var(--hi);color:var(--hiink)}
+.pass{background:#0b2540;color:#fff;border-radius:20px;padding:18px;margin-bottom:14px}
+.pass small{color:#9fc3da}
+.prog{height:10px;border-radius:9px;background:#1c4468;margin:10px 0 6px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--hi);border-radius:9px;transition:width .4s}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.steps{display:flex;flex-direction:column;margin:16px 0}
+.st{display:flex;gap:12px;align-items:center;padding:10px 0;color:var(--mut)}
+.st i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:12px;font-style:normal}
+.st.d{color:var(--ink)}.st.d i{background:var(--acc);border-color:var(--acc);color:#fff}
+.st.c{color:var(--ink);font-weight:700}.st.c i{border-color:var(--hi);background:var(--hi);color:var(--hiink)}
+.q{font:800 64px 'Bricolage Grotesque',sans-serif;color:var(--acc)}
+.hide{display:none}
+.mi{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.mi:last-child{border:0}.mi b{font-weight:700;white-space:nowrap}
+.card.st2{cursor:default}.sub{font-size:13px;color:var(--mut);margin:4px 0 0}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mut);margin-right:6px}.dot.ok{background:#2bb673}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+.tab{font-size:11px!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="brand"><b>Wash N’ Wheels</b><span class="pill">Prototype</span></div>
+
+  <section id="v-order">
+    <div class="hero"><h1>Wash.<br>Chill. <em>Ride.</em></h1><p>Motor bersih, helm segar, kamu tinggal ngopi.</p></div>
+    <h2 class="sec" style="margin-top:0">Pilih layanan</h2>
+    <div id="list"></div>
+    <div id="opts"></div>
+    <label for="plat">Plat nomor</label>
+    <input id="plat" placeholder="N 1234 AB" autocomplete="off" maxlength="11">
+    <div class="sum" id="sum"></div>
+    <button class="btn" id="go" disabled>Pesan sekarang</button>
+  </section>
+
+  <section id="v-status" class="hide">
+    <h2 class="sec" style="margin-top:0">Pesanan kamu</h2>
+    <div class="card" style="cursor:default;text-align:center"><div class="tag">Nomor antrian</div><div class="q" id="qn">A01</div><div id="qinfo" class="tag"></div></div>
+    <div class="steps" id="steps"></div>
+    <button class="btn alt" id="back">Pesan lagi</button>
+  </section>
+
+  <section id="v-svc" class="hide">
+    <h2 class="sec" style="margin-top:0">Layanan servis motor</h2>
+    <div class="card st2"><div class="row"><h3>Tambal ban</h3><span class="price">Rp5.000</span></div></div>
+    <div class="card st2"><div class="row"><h3>Service ringan</h3><span class="tag">Harga di kasir</span></div>
+      <ul><li>Oli mesin</li><li>Oli gardan</li><li>Rem &amp; ban</li><li>Kelistrikan</li></ul></div>
+    <div class="card st2"><div class="row"><h3>Paket service lengkap</h3><span class="tag">Harga di kasir</span></div>
+      <ul><li>Pembersihan injektor atau karburator</li><li>Pengecekan komponen penggerak dan transmisi</li><li>Sistem pendinginan</li></ul></div>
+    <label for="plat2">Plat nomor</label>
+    <input id="plat2" placeholder="N 1234 AB" autocomplete="off" maxlength="11">
+    <div class="opt" id="svcpick"></div>
+    <button class="btn" id="svcgo" style="margin-top:12px" disabled>Booking servis</button>
+    <p class="sub" id="svcmsg"></p>
+  </section>
+
+  <section id="v-cafe" class="hide">
+    <h2 class="sec" style="margin-top:0">Menu Wash &amp; Chill Café</h2>
+    <p class="sub" style="margin:-4px 0 8px">Harga terjangkau, mulai Rp8.000 sampai Rp25.000.</p>
+    <div id="menu"></div>
+  </section>
+
+  <section id="v-adm" class="hide">
+    <h2 class="sec" style="margin-top:0">Database pelanggan</h2>
+    <div class="card st2" id="login"><h3>Login admin</h3>
+      <label for="em">Email</label><input id="em" type="email" autocomplete="username">
+      <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
+      <button class="btn" id="lgn" style="margin-top:12px">Masuk</button><p class="sub" id="lmsg"></p></div>
+    <div id="admbody" class="hide">
+    <div class="card st2" style="margin-bottom:10px"><span class="dot" id="dbdot"></span><span id="dbst" class="tag">Menghubungkan…</span>
+      <div class="row" style="margin-top:8px"><span>Pelanggan</span><b id="ccount">0</b></div>
+      <div class="row"><span>Pesanan</span><b id="ocount">0</b></div>
+      <div class="row"><span>Omzet tercatat</span><b id="orev">Rp0</b></div></div>
+    <button class="btn alt" id="csv">Unduh CSV pesanan</button>
+    <h2 class="sec">Pesanan terbaru</h2>
+    <div style="overflow-x:auto"><table><thead><tr><th>Plat</th><th>Layanan</th><th>Total</th><th>Waktu</th></tr></thead><tbody id="otb"></tbody></table></div>
+    <button class="btn alt" id="rfs" style="margin-top:14px">Muat ulang data</button>
+    <button class="btn alt" id="lgo" style="margin-top:8px">Keluar</button>
+    </div>
+  </section>
+
+  <section id="v-pass" class="hide">
+    <h2 class="sec" style="margin-top:0">Paspor motor digital</h2>
+    <div class="pass"><small>Motor terdaftar</small><h3 id="pplat" style="font-size:26px;margin:2px 0 12px">N 1234 AB</h3>
+      <small>Jadwal ganti oli berikutnya</small>
+      <div class="prog"><i id="oilbar"></i></div>
+      <div id="oiltxt" style="font-size:14px"></div>
+    </div>
+    <button class="btn alt" id="oil">Catat ganti oli hari ini</button>
+    <h2 class="sec">Riwayat cuci dan servis</h2>
+    <ul class="hist" id="hist"></ul>
+  </section>
+
+  <section id="v-loy" class="hide">
+    <h2 class="sec" style="margin-top:0">Kartu loyalti</h2>
+    <div class="card" style="cursor:default"><div class="row"><h3>Kumpulkan 8 stempel</h3><span class="pill" id="scount">3/8</span></div>
+      <p class="tag" style="margin:6px 0 0">Setiap pesanan selesai dapat 1 stempel. Stempel ke-8 gratis Basic Ride.</p>
+      <div class="stamps" id="stamps"></div>
+      <button class="btn" id="claim" disabled>Klaim Basic Ride gratis</button></div>
+  </section>
+</div>
+
+<nav class="bar" aria-label="Menu utama">
+  <button class="tab on" data-v="order"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M7 17h8l3-7h-5l-2-4H6"/></svg>Pesan</button>
+  <button class="tab" data-v="svc"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5 5L4 17l3 3 5.7-5.7a4 4 0 0 0 5-5l-2.4 2.4-2.3-.7-.7-2.3z"/></svg>Servis</button>
+  <button class="tab" data-v="cafe"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10h2a2 2 0 0 1 0 4h-2M8 3v2M12 3v2"/></svg>Café</button>
+  <button class="tab" data-v="pass"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6"/></svg>Paspor</button>
+  <button class="tab" data-v="loy"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Loyalti</button>
+<button class="tab hide" data-v="adm" id="admtab"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3 3 7 3s7-1.3 7-3"/></svg>Data</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const rp=n=>'Rp'+n.toLocaleString('id-ID');
+const PK=[
+ {id:'basic',name:'Basic Ride',price:15000,items:['Cuci motor reguler','Air mineral']},
+ {id:'fresh',name:'Fresh Rider',price:29000,items:['Cuci motor (reguler / steam / waterless)','Cuci helm: deep cleaning, penghilang bau, pengeringan']},
+ {id:'chill',name:'Chill * Clean',price:44000,items:['Cuci motor','Cuci helm','1 minuman','1 snack'],star:1},
+ {id:'helm',name:'Cuci Helm',price:20000,items:['Deep cleaning','Penghilang bau','Pengeringan']}
+];
+const HELM=20000;
+const S={pk:null,wash:'Reguler',drink:'Kopi',addHelm:false,stamps:3,
+ hist:[{t:'Fresh Rider',d:'12 Okt 2026'},{t:'Ganti oli',d:'28 Sep 2026'},{t:'Basic Ride',d:'14 Sep 2026'}],
+ oilKm:1800,plat:'',q:0,timers:[],free:false};
+const $=id=>document.getElementById(id);
+
+function chips(name,arr,key){return `<div class="tag" style="margin-top:10px">${name}</div><div class="opt">`+arr.map(a=>`<button class="chip ${S[key]===a?'on':''}" data-k="${key}" data-v="${a}">${a}</button>`).join('')+'</div>'}
+function renderList(){
+ $('list').innerHTML=PK.map(p=>`<div class="card ${S.pk===p.id?'on':''}" tabindex="0" role="button" data-id="${p.id}">
+  <div class="row"><div><h3>${p.name}</h3>${p.star?'<span class="pill" style="margin-top:4px;display:inline-block">Paling lengkap</span>':''}</div><span class="price">${rp(p.price)}</span></div>
+  <ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('');
+}
+function renderOpts(){
+ let h='';
+ if(S.pk==='fresh')h+=chips('Jenis cuci motor',['Reguler','Steam','Waterless'],'wash');
+ if(S.pk==='chill')h+=chips('Jenis cuci motor',['Reguler','Steam','Waterless'],'wash')+chips('Minuman',['Kopi','Non-kopi','Air mineral'],'drink');
+ if(S.pk==='basic')h+=`<div class="tag" style="margin-top:10px">Tambahan</div><div class="opt"><button class="chip ${S.addHelm?'on':''}" data-t="helm">+ Cuci helm ${rp(HELM)}</button></div>`;
+ $('opts').innerHTML=h?`<div style="margin-bottom:6px">${h}</div>`:'';
+}
+function total(){
+ const p=PK.find(x=>x.id===S.pk);if(!p)return null;
+ const lines=[[p.name,S.free&&p.id==='basic'?0:p.price]];
+ if(p.id==='basic'&&S.addHelm)lines.push(['Cuci helm',HELM]);
+ return {lines,sum:lines.reduce((a,l)=>a+l[1],0)};
+}
+function renderSum(){
+ const t=total();
+ if(!t){$('sum').innerHTML='<span class="tag">Pilih layanan untuk melihat rincian harga.</span>';$('go').disabled=true;return}
+ $('sum').innerHTML=t.lines.map(l=>`<div class="row"><span>${l[0]}</span><span>${l[1]?rp(l[1]):'Gratis'}</span></div>`).join('')+`<div class="row tot"><span>Total</span><span>${rp(t.sum)}</span></div>`;
+ $('go').disabled=$('plat').value.trim().length<4;
+}
+function refresh(){renderList();renderOpts();renderSum()}
+
+document.addEventListener('click',e=>{
+ const c=e.target.closest('.card[data-id]');if(c){S.pk=c.dataset.id;refresh();return}
+ const ch=e.target.closest('.chip');if(ch){if(ch.dataset.t==='helm')S.addHelm=!S.addHelm;else S[ch.dataset.k]=ch.dataset.v;refresh()}
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.card[data-id]')){e.preventDefault();e.target.click()}});
+$('plat').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase();renderSum()});
+
+function show(v){
+ ['order','status','svc','cafe','adm','pass','loy'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));
+ document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v||(v==='status'&&t.dataset.v==='order')));
+ window.scrollTo(0,0);
+}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{show(t.dataset.v);if(t.dataset.v==='pass')renderPass();if(t.dataset.v==='loy')renderLoy();if(t.dataset.v==='adm')loadAdm()});
+
+const STEPS=['Pesanan diterima','Antri','Sedang dikerjakan','Santai di kafe','Selesai'];
+function renderSteps(i){$('steps').innerHTML=STEPS.map((s,k)=>`<div class="st ${k<i?'d':k===i?'c':''}"><i>${k<i?'✓':k+1}</i>${s}</div>`).join('')}
+$('go').onclick=()=>{
+ const t=total(),p=PK.find(x=>x.id===S.pk);
+ S.plat=$('plat').value.trim();S.q++;
+ $('qn').textContent='A'+String(S.q).padStart(2,'0');
+ let det=p.name;if(p.id==='basic'&&S.addHelm)det+=' + cuci helm';
+ if(['fresh','chill'].includes(p.id))det+=' · '+S.wash;
+ if(p.id==='chill')det+=' · '+S.drink;
+ $('qinfo').textContent=`${S.plat} · ${det} · ${rp(t.sum)}`;
+ const usedFree=S.free&&p.id==='basic';S.free=false;
+ show('status');renderSteps(0);S.timers.forEach(clearTimeout);S.timers=[];
+ [1,2,3,4].forEach((k,n)=>S.timers.push(setTimeout(()=>{renderSteps(k);if(k===4){
+   S.hist.unshift({t:det,d:'Hari ini'});if(!usedFree&&S.stamps<8)S.stamps++;saveOrder('wash',S.plat,det,t.sum,{wash:S.wash,drink:S.drink,stamps:S.stamps});}},2200*(n+1))));
+};
+$('back').onclick=()=>{S.timers.forEach(clearTimeout);S.pk=null;S.addHelm=false;refresh();show('order')};
+
+function renderPass(){
+ $('pplat').textContent=S.plat||'N 1234 AB';
+ const left=Math.max(0,2000-S.oilKm),pct=Math.min(100,S.oilKm/2000*100);
+ $('oilbar').style.width=pct+'%';
+ $('oiltxt').textContent=left>0?`Sisa sekitar ${left} km lagi. Kami kabari lewat notifikasi saat mendekati jadwal.`:'Sudah waktunya ganti oli.';
+ $('hist').innerHTML=S.hist.map(h=>`<li><span>${h.t}</span><span class="tag">${h.d}</span></li>`).join('');
+}
+$('oil').onclick=()=>{S.oilKm=0;S.hist.unshift({t:'Ganti oli',d:'Hari ini'});renderPass()};
+
+function renderLoy(){
+ $('scount').textContent=S.stamps+'/8';
+ $('stamps').innerHTML=Array.from({length:8},(_,i)=>`<div class="stamp ${i<S.stamps?'f':''}">${i<S.stamps?'✓':i+1}</div>`).join('');
+ $('claim').disabled=S.stamps<8;
+}
+$('claim').onclick=()=>{S.stamps=0;S.free=true;S.pk='basic';refresh();renderLoy();show('order')};
+refresh();
+
+/* ===== Menu café ===== */
+const MENU=[
+ ['Kopi & minuman',[['Kopi Susu Gula Aren',12000],['Americano',10000],['Café Latte',13000],['Chocolate Cream',12000],['Matcha Latte',14000],['Red Velvet',12000],['Lemon Tea',8000],['Lychee Tea',10000]]],
+ ['Snack',[['French Fries',10000],['Chicken Nugget',12000],['Cireng Crispy',8000],['Tahu Crispy',8000]]],
+ ['Makanan berat',[['Chicken Teriyaki Rice Bowl',18000],['Nasi Ayam Geprek',15000],['Mie Goreng Telur',12000],['Mie Kuah Telur',12000]]],
+ ['Paket hemat mahasiswa',[['Paket Hemat: Es Teh + French Fries',15000],['Paket Kenyang: Mie Goreng Telur + Es Teh',20000],['Paket Coffee Time: Kopi Susu Gula Aren + Tahu Crispy',20000],['Paket Best Combo: Nasi Ayam Geprek + Lemon Tea',25000]]]
+];
+$('menu').innerHTML=MENU.map(g=>`<div class="card st2"><h3>${g[0]}</h3>${g[1].map(i=>`<div class="mi"><span>${i[0]}</span><b>${rp(i[1])}</b></div>`).join('')}</div>`).join('');
+
+/* ===== Servis ===== */
+const SVC=['Tambal ban','Service ringan','Paket service lengkap'];let svcSel=null;
+function renderSvc(){$('svcpick').innerHTML=SVC.map(x=>`<button class="chip ${svcSel===x?'on':''}" data-svc="${x}">${x}</button>`).join('');$('svcgo').disabled=!svcSel||$('plat2').value.trim().length<4}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-svc]');if(c){svcSel=c.dataset.svc;renderSvc()}});
+$('plat2').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase();renderSvc()});
+$('svcgo').onclick=async()=>{
+ const pl=$('plat2').value.trim();S.plat=S.plat||pl;
+ S.hist.unshift({t:svcSel+' (booking)',d:'Hari ini'});
+ await saveOrder('service',pl,svcSel,svcSel==='Tambal ban'?5000:0,{});
+ $('svcmsg').textContent='Booking '+svcSel+' untuk '+pl+' tercatat. Harga final dikonfirmasi di kasir.';svcSel=null;renderSvc();
+};
+renderSvc();
+
+/* ===== Database (Supabase) ===== */
+const SUPABASE_URL='ISI_SUPABASE_URL';
+const SUPABASE_ANON_KEY='ISI_SUPABASE_ANON_KEY';
+let sb=null;
+try{if(window.supabase&&!SUPABASE_URL.startsWith('ISI_'))sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)}catch(e){console.error(e)}
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const key=p=>p.replace(/\s+/g,'').toUpperCase();
+function setDb(ok,msg){$('dbdot').classList.toggle('ok',ok);$('dbst').textContent=msg}
+async function saveOrder(type,plat,detail,amount,extra){
+ if(!sb)return;
+ try{const {error}=await sb.rpc('record_order',{p_type:type,p_plat:key(plat),p_detail:detail,p_amount:amount||0,p_extra:extra||{}});if(error)console.error(error)}
+ catch(e){console.error(e)}
+}
+let OR=[],CU=[];
+function renderAdm(){
+ $('ccount').textContent=CU.length;$('ocount').textContent=OR.length;
+ $('orev').textContent=rp(OR.reduce((a,o)=>a+(o.amount||0),0));
+ $('otb').innerHTML=OR.slice(0,30).map(o=>`<tr><td>${esc(o.plat)}</td><td>${esc(o.detail)}</td><td>${rp(o.amount||0)}</td><td>${new Date(o.created_at).toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</td></tr>`).join('')||'<tr><td colspan="4" class="tag">Belum ada data.</td></tr>';
+}
+async function loadAdm(){
+ if(!sb)return;
+ const {data:{session}}=await sb.auth.getSession();
+ $('login').classList.toggle('hide',!!session);$('admbody').classList.toggle('hide',!session);
+ if(!session){setDb(true,'Siap. Login admin untuk melihat data.');return}
+ const [o,c]=await Promise.all([sb.from('orders').select('*').order('created_at',{ascending:false}).limit(500),sb.from('customers').select('*')]);
+ if(o.error||c.error){setDb(false,'Gagal membaca data (cek akun admin & RLS)');return}
+ OR=o.data;CU=c.data;setDb(true,'Terhubung ke database');renderAdm();
+}
+$('lgn').onclick=async()=>{
+ if(!sb){$('lmsg').textContent='Supabase belum dikonfigurasi di index.html.';return}
+ const {error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});
+ $('lmsg').textContent=error?'Login gagal: '+error.message:'';if(!error)loadAdm();
+};
+$('lgo').onclick=async()=>{await sb.auth.signOut();loadAdm()};
+$('rfs').onclick=loadAdm;
+$('csv').onclick=()=>{
+ const rows=[['plat','tipe','detail','total','waktu']].concat(OR.map(o=>[o.plat,o.type,o.detail,o.amount,o.created_at]));
+ const t=rows.map(r=>r.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='pesanan-wash-n-wheels.csv';a.click();
+};
+if(location.hash==='#admin')$('admtab').classList.remove('hide');
+setDb(!!sb,sb?'Siap. Login admin untuk melihat data.':'Supabase belum dikonfigurasi');
+if(sb)loadAdm();
+</script>
+</body>
+</html>
